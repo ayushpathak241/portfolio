@@ -1,5 +1,6 @@
 "use client";
-import { ArrowUp, ChevronDown, ChevronUp, Info, MoreHorizontal, Square } from "lucide-react";
+import { ArrowUp, ChevronDown, ChevronUp, MoreHorizontal, Square } from "lucide-react";
+import { Credit } from "./Credit";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -150,14 +151,7 @@ export function Chat() {
           </motion.div>
         </Link>
       </header>
-      <button popoverTarget="credit" aria-label="About this site" className="fixed top-4 right-4 z-30 rounded-full p-2 transition hover:bg-neutral-100">
-        <Info size={22} />
-      </button>
-      {/* A native popover: a click outside or Escape closes it. */}
-      <p id="credit" popover="auto" className="fade fixed inset-auto top-16 right-4 m-0 rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-600 shadow-lg">
-        Design inspired by{" "}
-        <a href="https://www.aaabadcode.com" target="_blank" rel="noreferrer" className="underline underline-offset-2">aaabadcode.com</a>
-      </p>
+      <Credit />
 
       <main tabIndex={0} aria-label="Conversation" className="flex-1 overflow-y-auto">
         <h1 className="sr-only">Chat with {profile.name}</h1>

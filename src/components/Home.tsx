@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { profile } from "../../content/profile";
 import { topics } from "../../content/questions";
+import { Credit } from "./Credit";
 import { FluidCursor } from "./FluidCursor";
 import { topicIcons } from "./topicIcons";
 
@@ -20,6 +21,7 @@ export function Home() {
   return (
     <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-6">
       <FluidCursor />
+      <Credit />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden justify-center overflow-hidden sm:flex">
         <span className="-mb-[0.28em] bg-gradient-to-b from-neutral-500/10 to-neutral-500/0 bg-clip-text text-[12rem] leading-none font-bold text-transparent select-none lg:text-[20rem]">
           {profile.firstName}
