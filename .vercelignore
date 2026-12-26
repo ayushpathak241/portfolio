@@ -1,0 +1,18 @@
+# Upload only what the site needs. Everything private stays on this Mac.
+/assets
+/reference
+/tests
+/.agents
+/.claude
+/Ayush_Pathak_VIT.pdf
+/LinkedIn_PFP.png
+/content-notes.md
+/ALIGNMENT.md
+/SPEC.md
+/AGENTS.md
+/skills-lock.json
+.env*
+.next
+node_modules
+.DS_Store
+/GUIDE.md
