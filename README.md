@@ -8,6 +8,8 @@ A portfolio you can chat with. Ask about my projects, skills and experience and 
 
 The design and interactions are inspired by [aaabadcode.com](https://www.aaabadcode.com).
 
+The ink theme transition is adapted from [Ink Bleed](https://github.com/codemure-official/ink-bleed-theme-changer) by Codemure, under the [MIT License](src/components/ink/LICENSE).
+
 ## Features
 
 - Chat answers from Google Gemini, with cards for projects, skills, leadership, certifications, resume and contact

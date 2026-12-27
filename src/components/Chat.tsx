@@ -144,7 +144,7 @@ export function Chat() {
     <div className="flex h-dvh flex-col">
       <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex justify-center bg-gradient-to-b from-white via-white/95 to-transparent pt-3 pb-8">
         <Link href="/" aria-label="Back to home" className="pointer-events-auto">
-          <motion.div initial={false} animate={{ width: small ? 80 : 112, height: small ? 80 : 112 }} transition={{ duration: 0.3 }} className="relative dark:before:absolute dark:before:-inset-[12.5%] dark:before:bg-[#121212]">
+          <motion.div data-ink-avatar initial={false} animate={{ width: small ? 80 : 112, height: small ? 80 : 112 }} transition={{ duration: 0.3 }} className="relative dark:before:absolute dark:before:-inset-[12.5%] dark:before:bg-[#121212]">
             {/* One clip per theme: white backdrop with "multiply", black backdrop with "lighten", so neither shows. */}
             <video ref={video} src="/avatar/talk.mp4" poster="/avatar/still.png" muted loop playsInline preload="none" className="size-full scale-125 object-contain mix-blend-multiply dark:hidden" />
             <video ref={darkVideo} src="/avatar/talk-dark.mp4" poster="/avatar/still.png" muted loop playsInline preload="auto" className="relative hidden size-full scale-125 object-contain mix-blend-lighten dark:block" />
