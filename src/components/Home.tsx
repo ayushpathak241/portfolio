@@ -36,7 +36,10 @@ export function Home() {
         <h1 className="mt-1 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">{profile.headline}</h1>
       </motion.header>
 
-      <Image src="/avatar/still.png" alt={`Memoji of ${profile.name}`} width={480} height={480} priority className="my-3 size-[min(18rem,32dvh)] scale-125 object-contain" />
+      {/* The box fits the face itself: still.png has 6% blank above it and 25% below, which made the gaps uneven. */}
+      <div className="relative my-[clamp(1rem,3.5dvh,2.5rem)] size-[min(15.5rem,28dvh)] shrink-0">
+        <Image src="/avatar/still.png" alt={`Memoji of ${profile.name}`} width={480} height={480} priority className="absolute top-[-8.7%] left-[-22%] size-[144%] max-w-none" />
+      </div>
 
       <motion.div {...enter(80, 0.2)} className="flex w-full flex-col items-center">
         <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) ask(text.trim()); }} className="flex w-full max-w-lg items-center rounded-full border border-neutral-200 bg-white/60 py-2.5 pr-2.5 pl-6 backdrop-blur-lg transition focus-within:border-neutral-400 hover:border-neutral-300">

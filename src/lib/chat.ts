@@ -56,18 +56,23 @@ export async function handleChat(req: Request, model: LanguageModel | null) {
     onError: ({ error }) => console.error("chat:", error instanceof Error ? error.message : "unknown error"),
   });
 
+  // The profile card is the whole answer to "who are you"; the model's text would only repeat it.
+  const intro = /\bwho are you\b|\babout (you|yourself)\b/i.test(body.data.messages.at(-1)!.content);
+
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
       const send = (line: object) => controller.enqueue(encoder.encode(JSON.stringify(line) + "\n"));
       let card = false;
       let text = false;
+      let profileShown = false;
       try {
         for await (const part of result.stream) {
           if (part.type === "tool-call" && !card && cardOf[part.toolName]) {
             card = true;
+            profileShown = cardOf[part.toolName] === "profile";
             send({ card: cardOf[part.toolName] });
-          } else if (part.type === "text-delta" && part.text) {
+          } else if (part.type === "text-delta" && part.text && !(intro && profileShown)) {
             text = true;
             send({ text: part.text });
           } else if (part.type === "error") {
